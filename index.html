@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Technology Sydney - ICT Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .logo-section {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 100;
+        }
+        .college-logo {
+            width: 100px;
+            height: auto;
+            display: block;
+        }
+        header {
+            position: relative;
+            padding-top: 60px;
+        }
+        .uts-difference {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .uts-difference h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .difference-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .difference-point {
+            text-align: center;
+            padding: 15px;
+        }
+        .difference-point i {
+            font-size: 2em;
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="discount-banner">
+            University of Technology Sydney is currently offering a 25% discount on all of our postgraduate ICT courses!
+        </div>
+        <header>
+            <div class="logo-section">
+                <img src="logo.jpg" alt="UTS Logo" class="college-logo">
+            </div>
+            <div class="user-section">
+                <span id="userNameDisplay">Welcome, Guest</span>
+                <button onclick="logout()" class="logout-btn" id="logoutBtn" style="display: none;">Logout</button>
+            </div>
+            <div class="banner">
+                <h1>Transform your future with UTS</h1>
+                <p>Leading-edge ICT education and research at Australia's top technology university</p>
+                <div class="college-address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Broadway, Ultimo NSW 2007, Australia
+                </div>
+            </div>
+            <nav>
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="products.html"><i class="fas fa-graduation-cap"></i> Courses</a>
+                <a href="cart.html" id="cartLink" class="disabled"><i class="fas fa-shopping-cart"></i> Cart</a>
+                <a href="checkout.html" id="checkoutLink" class="disabled"><i class="fas fa-credit-card"></i> Checkout</a>
+                <a href="logout.html" id="logoutLink" class="disabled"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </header>
+
+        <div class="uts-difference">
+            <h2>The UTS Advantage</h2>
+            <div class="difference-points">
+                <div class="difference-point">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Industry Connection</h3>
+                    <p>Strong industry partnerships providing real-world experience and networking opportunities</p>
+                </div>
+                <div class="difference-point">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Learning</h3>
+                    <p>Multiple study options including online, part-time and intensive modes</p>
+                </div>
+                <div class="difference-point">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Cutting-edge Facilities</h3>
+                    <p>Access to state-of-the-art labs and technology infrastructure</p>
+                </div>
+                <div class="difference-point">
+                    <i class="fas fa-users"></i>
+                    <h3>Expert Faculty</h3>
+                    <p>Leading academics and industry professionals as instructors</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="register">Register</button>
+                <button class="auth-tab" data-tab="login">Login</button>
+            </div>
+
+            <div class="auth-form active" id="registerForm">
+                <h2>Register</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required minlength="3" maxlength="20">
+                        <span class="error-message" id="regUsernameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                        <span class="error-message" id="regEmailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required minlength="6" 
+                               pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$"
+                               title="Password must be at least 6 characters long and contain at least one uppercase letter, one lowercase letter, one number and one special character">
+                        <span class="error-message" id="regPasswordError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" required>
+                        <span class="error-message" id="regConfirmPasswordError"></span>
+                    </div>
+                    <button type="submit" class="auth-button">Register</button>
+                </form>
+            </div>
+
+            <div class="auth-form" id="loginForm">
+                <h2>Login</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required>
+                        <span class="error-message" id="loginUsernameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                        <span class="error-message" id="loginPasswordError"></span>
+                    </div>
+                    <button type="submit" class="auth-button">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About University of Technology Sydney</h3>
+                    <p>Australia's leading technology university, ranked #1 in Australia for ICT education (QS World University Rankings 2024)</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: study@uts.edu.au</p>
+                    <p>Phone: +61 2 9514 2000</p>
+                    <p>Address: Broadway, Ultimo NSW 2007, Australia</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>2024 University of Technology Sydney. All rights reserved.</p>
+                <p>CRICOS Provider Code: 00099F</p>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
